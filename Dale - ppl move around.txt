@@ -1,0 +1,40 @@
+Dale - ppl move around
+Dave - easier adn supported, harder
+Jake - what is the application
+Dale - resources interact with each other on different testers in different ways
+Dale - 800 and exa
+
+Dale - more site count does not mean good - 2500*50ms = 20min
+Dale - wafer to wafer is 6min, for 11 wafer lots
+Dale - between wafer 6min, 60 min between lots
+Dale - high site count is bad for factory (wafer between wafer, lot to lot -> higher site count pushes bad bd)
+Dave/Dale - make this scenario based, multiple site counts
+
+Dale - D20 design
+
+Scope it down to scenario based.
+
+D20, lite, exascale 
+
+think of APU or just VIs? 
+
+
+First step, from starfish/.datasheet
+
+Digital
+V/I (floating, supply)
+TMU
+Dig
+AWG
+
+conty/lkg/ -> don't touch the creative stuff  (bottom of the last box)
+
+Strong relationship with PCS
+
+
+pitching
+Make you more productive, we're not replacing you
+
+spitfire webpage
+spitfire resources
+PCS offline PPH

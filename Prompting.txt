@@ -1,0 +1,226 @@
+In UPD64.py, I want to create a function that takes in a file_name, line_number, and items_list array. For each line in file_name up to the line_number, I want to search for lines that have upd64viset in them. Then, I want to append classes to item_list. I would need to first parse the string enclosed in quotes "". This is a list of comma separated items that correspond to the channels. Then, I would extract the next 4 comma separated strings after the enclosed in quotes "" (these aren't enclosed in quotes ""), and these would respectively be mode, force_value, vrange, irange. Everything can be in string form 
+
+For example, let's say one of the lines is as follows:
+upd64viset("UP_AVDD, UP_CVDD, UP_DVDD, UP_TSREF",UPD64_OFF,0,UPD64_10V,UPD64_2MA,UPD64_PIN_TO_VI,UPD64_KELVIN_OFF,MS_ALL); // line: 88 in T_Conty_LKG.cpp
+Here, items_list[0] would be: 
+UPD(channel=UP_AVDD, mode=UPD64_OFF, force_value=0, vrange=UPD64_10V, irange=UPD64_2MA)
+items_list[1] would be: 
+UPD(channel=UP_CVDD, mode=UPD64_OFF, force_value=0, vrange=UPD64_10V, irange=UPD64_2MA)
+items_list[2] would be: 
+UPD(channel=UP_DVDD, mode=UPD64_OFF, force_value=0, vrange=UPD64_10V, irange=UPD64_2MA)
+And finally, items_list[3] would be:
+UPD(channel=UP_TSREF, mode=UPD64_OFF, force_value=0, vrange=UPD64_10V, irange=UPD64_2MA)
+
+Now, if a subsequent line in file_name (that contains upd64viset) already has a channel (or several channels) that match, for example:
+upd64viset("UP_AVDD, UP_CVDD",UPD64_FV,5,UPD64_10V2,UPD64_10MA2,UPD64_PIN_TO_VI,UPD64_KELVIN_OFF,MS_ALL); // line: 88 in T_Conty_LKG.cpp
+I would expect the two classes that have channel UP_AVDD, and UP_CVDD to update the values for the other class objects. 
+So, the new items_list[0] would be:
+UPD(channel=UP_AVDD, mode=UPD64_FV, force_value=5, vrange=UPD64_10V2, irange=UPD64_10MA2)
+the new items_list[1] would be:
+UPD(channel=UP_CVDD, mode=UPD64_FV, force_value=5, vrange=UPD64_10V2, irange=UPD64_10MA2)
+And items_list[2] and items_list[3] wouldn't be changed since they didn't appear in this subsequent line
+
+
+Now, I want to create another function that takes in the items_list array, iterates through every item, I want the channel to change passed on a lookup table in a file_name.txt
+This lookup table contains two columns, the first one is the channels found in the class channel, and the second one corresponds to the change
+For example, in the lookup table, one of the rows will be:
+UP_AVDD	35
+Therefore, if one of the items in items_list is
+UPD(channel=UP_AVDD, mode=UPD64_OFF, force_value=5, vrange=UPD64_10V, irange=UPD64_2MA)
+It would simply change to
+UPD(channel=35, mode=UPD64_OFF, force_value=5, vrange=UPD64_10V, irange=UPD64_2MA)
+
+Great, now in this function, I need to change the channels according to the following rules:
+if channel nb is between 0 and 63, change it to UPD64_2_FH(channel nb)
+if channel nb is between 64 and 127, change it to UPD64_9_FH(channel nb)
+if channel nb is between 128 and 191, change it to UPD64_10_FH(channel nb)
+
+So for example, if channel=35, it would become channel=UPD64_2_FH35
+if channel=65, it would become channel=UPD64_9_FH65
+and so on
+
+
+Now, I want to create a function that takes in items_list and pdf file name, and for every class item in items_list, it looks for the channel string in the pdf. Once it finds the strings, it highlights it, and then adds text in the pdf for mode, force_value, vrange, and irange strings.
+
+I want to modify @annotate_from_lookup_table. It takes in a txt file, and a pdf file. The txt file has two columns, the second column contains strings to be found in the PDF, the first column contains strings to annotate every time it finds the found string. For example, if the txt file contains this:
+CBIT16	KS-101
+
+I want it to find all the instances of KS-101, and then annotate those strings to add CBIT16 next to them
+Sometimes, for a given row, the second column value will be empty, just ignore those rows for now. 
+Also, please annotate the same way done in @highlight_channels_in_pdf
+
+Ok, now I want to modify @annotate_from_lookup_table again. This time, time the txt file as a certain amount of columns. For example if one of the rows is as follows:
+CBIT16	KS-101	KS-901
+
+It needs to find KS-101 and KS-901, and just as before, annotates them by adding the string of the first column, CBIT16. 
+There can be different numbers of column values for every row. 
+
+
+I want to add a function in RELAY.py, that takes in the items_list and txt file. If the channel of the items_list is CBIT327, CBIT326, or CBIT352, these correspond to groups, so I want it to look at a lookup txt file and create additional items in the list object with all the CBIT number corresponding to that group.
+For example, for CBIT327, in the txt file, the row looks like this:
+CBIT327 CBIT58 CBIT59 CBIT60 CBIT61 CBIT62 CBIT63
+So I need the items_list to have additional items, for each of the channels (CBIT58 CBIT59 CBIT60 CBIT61 CBIT62 CBIT63). This will replace the item that has CBIT327 as the channel
+
+
+i need to modify the @Relay_parse_364  function so that while going through the channels, if there's a match for CBIT326, CBIT327, or CBIT352, it first calls the @expand_group_channels. and then it will apply the state to all those items accordingly
+
+i need to modify the @Relay_parse_364  function so that after building the items_list, it calls @expand_group_channels, this will change the groups CBIT326, CBIT327, or CBIT352, with the corresponding channels, each of them with the state specified for those CBIT326, CBIT327, or CBIT352 items
+
+I need to change the @Relay_parse_364 function. When it finds a Channel that is CBIT326, CBIT327, or CBIT352, these are groups,so it needs to replace those with the corresponding channels from a txt lookup table. For example, say in the file_name, we find:
+892, EF1145.cpp, cbitclose, 327, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+and in the lookup_file, it has this row:
+CBIT327 CBIT58 CBIT59 CBIT60 CBIT61 CBIT62 CBIT63.
+Then I'd expect items_list to have CBIT58, CBIT59, CBIT60, CBIT61, CBIT62, and CBIT63 items. Then it would still apply the same logic for CLOSE and OPEN for this all these items (so in this example, they would all be CLOSED since it was a cbitclose call)
+The tricky part is that if the next line in file_name is something like this:
+536, FT_Library.cpp, cbitopen, 58, 59, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+It would adjust the existing items that have CBIT58, an d CBIT59 and set the states to OPEN. So I don't want there to be duplicates. I've had the problem where items_list returns two instances of both CBIT58, and CBIT59 where they are OPEN and CLOSED. 
+
+
+In STIMGEN_parser.py, I need to create a function that takes in a header.txt file and a lookup table (.txt file, lookup.txt). Calling this function will clear the content of the lookup.txt. lookup.txt has the purpose to map number IDs (integers) to channels numbers (integers). 
+In the header.txt file you will have functions that look like this:
+
+PIN_NOSITE_DEF (DUT_NC_IN4_3, 8226, 23)	//defines no site pin DUT_NC_IN4_3
+PIN_DEFINITION (DUT_evenNC, 8206 , 17, 25, 33, 41, 9, 1, 57, 49)
+PIN_DEFINITION (DUT_oddNC, 8196 , 16, 24, 32, 40, 8, 0, 56, 48)
+GROUP_DEFINITION (GP_NCpins, 16396)
+
+For PIN_NOSITE_DEF and PIN_DEFINITION, I just need to take the first integer (number ID) and put it in first column, and then the second integer (channel number) in the second column. So in the lookup table (lookup.txt) it will look like this:
+8226 23
+8206 17
+8196 16
+
+For the GROUP_DEFINITION, this will be a bit more tricky. In the header.txt file, you will also find functions like this:
+ADD_GROUP ("GP_NCpins", "", GP_NCpins, NAME_DPU16, DUT_evenNC, DUT_oddNC)
+This maps the argument: GP_NCpins, to a list of arguments: DUT_evenNC, DUT_oddNC. So we can effectively take the 3rd item it the comma seperated list of arguments: GP_NCpins, and the 5th item onward until the closing parathesis, so DUT_evenNC and DUT_oddNC. These arguments (5th onward) were defined in PIN_DEFINITION and were pointing to channel numbers as well. 
+In this case, I'd want the lookup table to include this:
+16396 17 16
+This is because GP_NCpins (which has number 16396 defined in GROUP_DEFINITION) points to DUT_evenNC and DUT_oddNC (in ADD_GROUP), which both have number IDs that point to 17, and 16 (from PIN_DEFINITION).
+So GP_NCpins points to channel 17, and 16.  
+So in the end, the lookup table would look like this:
+8226 23
+8206 17
+8196 16
+16396 17 16
+
+Now I want to create another function that takes in THS_STIM.txt file and modifies without overwriting the original by adding _annotated in the name and saving that
+The function will go through item from an array with items from MatchReplace class. It will use the match_string to be found in THS_STIM.txt and when found, will replace the next comma seperated argument in that line, and replace it with the corresponding lookup value in the lookup table. 
+
+For example, if the string array contains item apu12set, then based on the THS_STIM.txt example rows below:
+1838, ETS_Driver.cpp, apu12set, 8205, 0, -16, 0, 0, 0
+it should find the match apu12set and then replace the following argument (8205) with the corresponding value in THS_lookup.txt: 
+8257 4
+so the modified line would be:
+1838, ETS_Driver.cpp, apu12set, CH4, 0, -16, 0, 0, 0
+In this case the added 'CH', before the 4 from the lookup table corresponds to the prefix_string from the class.
+Now in some cases the lookup table will have more than one lookup value for example:
+16386 25 26 34
+If this is the case, I would want it to copy the line for each lookup item it finds in the table. So it would replace the following line from THS_STIM.txt
+3046, ETS_Driver.cpp, apu12set, 16386, 1, 20, 10
+With
+3046, ETS_Driver.cpp, apu12set, CH25, 1, 20, 10
+3046, ETS_Driver.cpp, apu12set, CH26, 1, 20, 10
+3046, ETS_Driver.cpp, apu12set, CH34, 1, 20, 10
+
+
+I need to change @upd64_parse. 
+
+I need to add a function that creates a lookup table (.txt) based on an input file (attached for context).
+The lookup table will have the first column be a pin name, and the next columns will be the corresponding pin numbers (or ResourceID)
+The input file is quite complicated, but there are two categories: individual pins and groups. 
+You can see this in the input file, there's a whole section for <Pins> and a whole section for <Groups>
+In the <Pins> section you have all the defined pins (each one starting and ending with <Pin>), for example below:
+  <Pins>
+    <NumPins>149</NumPins>
+    <Pin>
+      <Name>UP_CB16</Name>
+      <Comment>pin2</Comment>
+      <Position>8192</Position>
+      <ResourceType>38</ResourceType>
+      <Connections></Connections>
+      <ResourceIDs>
+        <Count>4</Count>
+        <ResourceID>0</ResourceID>
+        <ResourceID>48</ResourceID>
+        <ResourceID>96</ResourceID>
+        <ResourceID>144</ResourceID>
+      </ResourceIDs>
+    </Pin>
+    <Pin>
+      <Name>UP_VC16</Name>
+      <Comment>pin3</Comment>
+      <Position>8193</Position>
+      <ResourceType>38</ResourceType>
+      <Connections></Connections>
+      <ResourceIDs>
+        <Count>4</Count>
+        <ResourceID>1</ResourceID>
+        <ResourceID>49</ResourceID>
+        <ResourceID>97</ResourceID>
+        <ResourceID>145</ResourceID>
+      </ResourceIDs>
+    </Pin>
+
+Here the lookup table should now have populated the name as the first column and the first ResourceID in the second column like below:
+UP_CB16 0
+UP_VC16 1
+
+always grab the first ResourceID for eachpin unless it's negative, in which case you grab the first non-negative ResourceID, for example, if this is in the input file:
+    <Pin>
+      <Name>K2A_CAP</Name>
+      <Comment>K2A. BAT from CAP to floating</Comment>
+      <Position>8279</Position>
+      <ResourceType>20</ResourceType>
+      <Connections></Connections>
+      <ResourceIDs>
+        <Count>4</Count>
+        <ResourceID>-2</ResourceID>
+        <ResourceID>2</ResourceID>
+        <ResourceID>-3</ResourceID>
+        <ResourceID>-3</ResourceID>
+      </ResourceIDs>
+    </Pin>
+then the output will have this line:
+K2A_CAP 2
+
+The tricky part comes in when you have group definitions, these don't have ResourceID but rather ItemIDs that correspond to the individual pin's <Position> field
+For example:
+    <Group>
+      <Name>K2_PS_CAP</Name>
+      <Comment>Power Supply BAT,REFHP,NEG5V,CVDD,AVDD,DVDD,TSREF from CAP to floating</Comment>
+      <Position>16396</Position>
+      <ResourceType>20</ResourceType>
+      <ItemIDs>
+        <Count>4</Count>
+        <ItemID>8279</ItemID>
+        <ItemID>8280</ItemID>
+        <ItemID>8281</ItemID>
+        <ItemID>8282</ItemID>
+      </ItemIDs>
+    </Group>
+
+Each of the ItemIDs above correspond to individual pins, in this case I would want to put the name of the group in the first column, and put each ResourceID from the pins for each positional item:
+So this line would be generated in the lookup table:
+K2_PS_CAP 2 61 62 63
+Again, this is because each of the ItemIDs (8279, 8280, 8281, 8282) correspond to an individual pin, and from the pin fields we found their respective ResourceIDs (2, 61, 62, 63 from the input file)
+Logically we have to populate the lookup table for all the pins first before looking at groups, that way we can populate the group correctly based on the ResourceID of each pins
+
+
+I need to create a function similar to @upd64_parse that goes through each line of a file_name up to a line_number and generates items in items_list.
+In this case the items_list follows the class RELAY. 
+Whenever it finds the key word "cbuclose" in the file_name, for example below:
+cbuclose("K14_LDOIN_UPD",MS_ALL); // line: 117 in T_Conty_LKG.cpp
+
+It will create the RELAY item and the channel will be the argument in quotes: K14_LDOIN_UPD
+The state will just be CLOSED (if the keyword was cbuopen, the state would be OPEN)
+The tricky part is that sometimes the argument in quotes will be a group not an individual channel, as defined in the lookup_table_file (similar to @upd64_parse)
+For example, a line in file_name like below:
+cbuopen("K2_PS_CAP",MS_ALL); // line: 153 in T_Conty_LKG.cpp
+
+In this case in the lookup table, K2_PS_CAP corresponds to a group (i.e points to a group of individual channels instead of a number value), as shown below from the lookup_table_file:
+K2_PS_CAP K2A_CAP K2B_CAP K2C_CAP K2D_CAP
+In this case, I need the function create items for each of the individual channel names, not the group name (just like in @upd64_parse)
+
+If it's already a channel name and not a group (like with K14_LDOIN_UPD), then just keep this as the channel value (i.e don't replace it with the item in the lookup table just like in @upd64_parse)
+
+As the function parses through the file_name, it will update the status of the RELAY items based on the channel name, or create a new item if the channel name doesn't exist yet in the item_list
+This is exactly how it's done in @upd64_parse execpt the item_list is a different structure

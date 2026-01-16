@@ -1,0 +1,72 @@
+	PIN_NOSITE_DEF (DUT_NC_IN4_3, 8226, 23)	//defines no site pin DUT_NC_IN4_3
+	PIN_NOSITE_DEF (DUT_NC_IN3_3, 8225, 22)	//defines no site pin DUT_NC_IN3_3
+	PIN_NOSITE_DEF (DUT_NC_IN2_3, 8224, 21)	//defines no site pin DUT_NC_IN2_3
+	PIN_NOSITE_DEF (DUT_NC_IN1_3, 8223, 20)	//defines no site pin DUT_NC_IN1_3
+	PIN_NOSITE_DEF (DUT_NC_IN4_2, 8222, 19)	//defines no site pin DUT_NC_IN4_2
+	PIN_NOSITE_DEF (DUT_NC_IN3_2, 8221, 18)	//defines no site pin DUT_NC_IN3_2
+	PIN_NOSITE_DEF (DUT_NC_IN2_2, 8220, 17)	//defines no site pin DUT_NC_IN2_2
+	PIN_NOSITE_DEF (DUT_NC_IN1_2, 8219, 16)	//defines no site pin DUT_NC_IN1_2
+	PIN_DEFINITION (DUT_Vcc, 8192 , 26, 27, 13, 12, 32, 33, 6, 7)	// defines  DUT_Vcc_S1 DUT_Vcc_S2 DUT_Vcc_S3 DUT_Vcc_S4 DUT_Vcc_S5 DUT_Vcc_S6 DUT_Vcc_S7 DUT_Vcc_S8
+	PIN_DEFINITION (DUT_Vee, 8205 , 30, 42, 54, 66, 18, 6, 90, 78)	// defines  DUT_Vee_S1 DUT_Vee_S2 DUT_Vee_S3 DUT_Vee_S4 DUT_Vee_S5 DUT_Vee_S6 DUT_Vee_S7 DUT_Vee_S8
+	PIN_DEFINITION (DUT_D1inn, 8199 , 18, 26, 34, 42, 10, 2, 58, 50)	// defines  DUT_D1inn_S1 DUT_D1inn_S2 DUT_D1inn_S3 DUT_D1inn_S4 DUT_D1inn_S5 DUT_D1inn_S6 DUT_D1inn_S7 DUT_D1inn_S8
+	PIN_DEFINITION (DUT_D1inp, 8200 , 24, 36, 48, 60, 12, 0, 84, 72)	// defines  DUT_D1inp_S1 DUT_D1inp_S2 DUT_D1inp_S3 DUT_D1inp_S4 DUT_D1inp_S5 DUT_D1inp_S6 DUT_D1inp_S7 DUT_D1inp_S8
+	PIN_DEFINITION (DUT_D1out, 8198 , 22, 30, 38, 46, 14, 6, 62, 54)	// defines  DUT_D1out_S1 DUT_D1out_S2 DUT_D1out_S3 DUT_D1out_S4 DUT_D1out_S5 DUT_D1out_S6 DUT_D1out_S7 DUT_D1out_S8
+	PIN_DEFINITION (DUT_D2inn, 8193 , 19, 27, 35, 43, 11, 3, 59, 51)	// defines  DUT_D2inn_S1 DUT_D2inn_S2 DUT_D2inn_S3 DUT_D2inn_S4 DUT_D2inn_S5 DUT_D2inn_S6 DUT_D2inn_S7 DUT_D2inn_S8
+	PIN_DEFINITION (DUT_D2inp, 8232 , 25, 37, 49, 61, 13, 1, 85, 73)	// defines  DUT_D2inp_S1 DUT_D2inp_S2 DUT_D2inp_S3 DUT_D2inp_S4 DUT_D2inp_S5 DUT_D2inp_S6 DUT_D2inp_S7 DUT_D2inp_S8
+	PIN_DEFINITION (DUT_D2out, 8208 , 23, 31, 39, 47, 15, 7, 63, 55)	// defines  DUT_D2out_S1 DUT_D2out_S2 DUT_D2out_S3 DUT_D2out_S4 DUT_D2out_S5 DUT_D2out_S6 DUT_D2out_S7 DUT_D2out_S8
+	PIN_DEFINITION (DUT_Iadj, 8195 , 26, 38, 50, 62, 14, 2, 86, 74)	// defines  DUT_Iadj_S1 DUT_Iadj_S2 DUT_Iadj_S3 DUT_Iadj_S4 DUT_Iadj_S5 DUT_Iadj_S6 DUT_Iadj_S7 DUT_Iadj_S8
+	PIN_DEFINITION (DUT_Pad, 8194 , 31, 43, 55, 67, 19, 7, 91, 79)	// defines  DUT_Pad_S1 DUT_Pad_S2 DUT_Pad_S3 DUT_Pad_S4 DUT_Pad_S5 DUT_Pad_S6 DUT_Pad_S7 DUT_Pad_S8
+	PIN_DEFINITION (DUT_Vcm, 8203 , 27, 39, 51, 63, 15, 3, 87, 75)	// defines  DUT_Vcm_S1 DUT_Vcm_S2 DUT_Vcm_S3 DUT_Vcm_S4 DUT_Vcm_S5 DUT_Vcm_S6 DUT_Vcm_S7 DUT_Vcm_S8
+	PIN_DEFINITION (DUT_Bias1, 8201 , 28, 40, 52, 64, 16, 4, 88, 76)	// defines  DUT_Bias1_S1 DUT_Bias1_S2 DUT_Bias1_S3 DUT_Bias1_S4 DUT_Bias1_S5 DUT_Bias1_S6 DUT_Bias1_S7 DUT_Bias1_S8
+	PIN_DEFINITION (DUT_Bias2, 8204 , 34, 46, 58, 70, 22, 10, 94, 82)	// defines  DUT_Bias2_S1 DUT_Bias2_S2 DUT_Bias2_S3 DUT_Bias2_S4 DUT_Bias2_S5 DUT_Bias2_S6 DUT_Bias2_S7 DUT_Bias2_S8
+	PIN_DEFINITION (DUT_GND, 8207 , 33, 45, 57, 69, 21, 9, 93, 81)	// defines  DUT_GND_S1 DUT_GND_S2 DUT_GND_S3 DUT_GND_S4 DUT_GND_S5 DUT_GND_S6 DUT_GND_S7 DUT_GND_S8
+	PIN_DEFINITION (Rg_Ctap, 8197 , 32, 44, 56, 68, 20, 8, 92, 80)	// defines  Rg_Ctap_S1 Rg_Ctap_S2 Rg_Ctap_S3 Rg_Ctap_S4 Rg_Ctap_S5 Rg_Ctap_S6 Rg_Ctap_S7 Rg_Ctap_S8
+	PIN_DEFINITION (DUT_oddNC, 8196 , 16, 24, 32, 40, 8, 0, 56, 48)	// defines  DUT_oddNC_S1 DUT_oddNC_S2 DUT_oddNC_S3 DUT_oddNC_S4 DUT_oddNC_S5 DUT_oddNC_S6 DUT_oddNC_S7 DUT_oddNC_S8
+	PIN_DEFINITION (DUT_evenNC, 8206 , 17, 25, 33, 41, 9, 1, 57, 49)	// defines  DUT_evenNC_S1 DUT_evenNC_S2 DUT_evenNC_S3 DUT_evenNC_S4 DUT_evenNC_S5 DUT_evenNC_S6 DUT_evenNC_S7 DUT_evenNC_S8
+	PIN_DEFINITION (GP_QMS, 8202 , 0, 1, 4, 5, 2, 3, 6, 7)	// defines  GP_QMS_S1 GP_QMS_S2 GP_QMS_S3 GP_QMS_S4 GP_QMS_S5 GP_QMS_S6 GP_QMS_S7 GP_QMS_S8
+	PIN_NOSITE_DEF (HIB_Load_Kx01, 8236, 0)	//defines no site pin HIB_Load_Kx01
+	PIN_NOSITE_DEF (HIB_Load_Kx02, 8237, 1)	//defines no site pin HIB_Load_Kx02
+	PIN_NOSITE_DEF (D1OUT_Cont_Kx03, 8238, 2)	//defines no site pin D1OUT_Cont_Kx03
+	PIN_NOSITE_DEF (D2OUT_Cont_Kx04, 8256, 3)	//defines no site pin D2OUT_Cont_Kx04
+	PIN_NOSITE_DEF (Rg_GND_Kx05_06, 8257, 4)	//defines no site pin Rg_GND_Kx05_06
+	PIN_NOSITE_DEF (D1_INN_Kx07, 8239, 5)	//defines no site pin D1_INN_Kx07
+	PIN_NOSITE_DEF (D2_INN_Kx08, 8209, 6)	//defines no site pin D2_INN_Kx08
+	PIN_NOSITE_DEF (Tpad_Vee_Kx09, 8210, 7)	//defines no site pin Tpad_Vee_Kx09
+	PIN_NOSITE_DEF (GND_Vee_Kx10, 8211, 8)	//defines no site pin GND_Vee_Kx10
+	PIN_NOSITE_DEF (TGND_Vee_Kx11, 8212, 9)	//defines no site pin TGND_Vee_Kx11
+	PIN_NOSITE_DEF (D1_Rfb_Rg_Kx12, 8213, 10)	//defines no site pin D1_Rfb_Rg_Kx12
+	PIN_NOSITE_DEF (D2_Rfb_Rg_Kx13, 8214, 11)	//defines no site pin D2_Rfb_Rg_Kx13
+	PIN_NOSITE_DEF (DUT_NC_IN1_1, 8215, 12)	//defines no site pin DUT_NC_IN1_1
+	PIN_NOSITE_DEF (DUT_NC_IN2_1, 8216, 13)	//defines no site pin DUT_NC_IN2_1
+	PIN_NOSITE_DEF (DUT_NC_IN3_1, 8217, 14)	//defines no site pin DUT_NC_IN3_1
+	PIN_NOSITE_DEF (DUT_NC_IN4_1, 8218, 15)	//defines no site pin DUT_NC_IN4_1
+//}}AFX_ETS_PIN_DEFINITION
+
+//{{AFX_ETS_GROUP_DEFINITION
+// Caution:: The following group definitions are filled in by the PinMap Editor
+	GROUP_DEFINITION (GP_NCpins, 16396)
+	GROUP_DEFINITION (DUT_NC_Switches, 16393)
+	GROUP_DEFINITION (Rfb_Switches, 16392)
+	GROUP_DEFINITION (Conti_Switches, 16391)
+	GROUP_DEFINITION (Load_Switches, 16390)
+	GROUP_DEFINITION (DUT_Outputs, 16394)
+	GROUP_DEFINITION (DUT_Conti_APU, 16387)
+	GROUP_DEFINITION (DUT_Conti_DPU, 16385)
+	GROUP_DEFINITION (DUT_Odd_APU, 16388)
+	GROUP_DEFINITION (DUT_Odd_DPU, 16389)
+	GROUP_DEFINITION (DUT_Even_APU, 16386)
+	GROUP_DEFINITION (DUT_Even_DPU, 16384)
+		
+
+	ADD_GROUP ("GP_NCpins", "", GP_NCpins, NAME_DPU16, DUT_evenNC, DUT_oddNC),
+	ADD_GROUP ("DUT_NC_Switches", "", DUT_NC_Switches, NAME_CBIT, DUT_NC_IN1_1, DUT_NC_IN2_1, DUT_NC_IN3_1, DUT_NC_IN4_1, DUT_NC_IN1_2, DUT_NC_IN1_3, DUT_NC_IN2_2, DUT_NC_IN2_3, DUT_NC_IN3_2, DUT_NC_IN3_3, DUT_NC_IN4_2, DUT_NC_IN4_3),
+	ADD_GROUP ("Rfb_Switches", "", Rfb_Switches, NAME_CBIT, D1_Rfb_Rg_Kx12, D2_Rfb_Rg_Kx13),
+	ADD_GROUP ("Conti_Switches", "", Conti_Switches, NAME_CBIT, D1OUT_Cont_Kx03, D2OUT_Cont_Kx04, D1_INN_Kx07, D2_INN_Kx08),
+	ADD_GROUP ("Load_Switches", "", Load_Switches, NAME_CBIT, HIB_Load_Kx01, HIB_Load_Kx02),
+	ADD_GROUP ("DUT_Outputs", "", DUT_Outputs, NAME_DPU16, DUT_D1out, DUT_D2out),
+	ADD_GROUP ("DUT_Conti_APU", "DUT Pins - APU", DUT_Conti_APU, NAME_APU12, DUT_Bias1, DUT_Bias2, DUT_D1inp, DUT_D2inp, DUT_GND, DUT_Iadj, DUT_Pad, DUT_Vcm),
+	ADD_GROUP ("DUT_Conti_DPU", "DUT Pins - DPU", DUT_Conti_DPU, NAME_DPU16, DUT_D1inn, DUT_D2inn, DUT_D1out, DUT_D2out),
+	ADD_GROUP ("DUT_Odd_APU", "Odd Device Pins - APU", DUT_Odd_APU, NAME_APU12, DUT_D1inp, DUT_GND, DUT_Vcm, DUT_Bias1),
+	ADD_GROUP ("DUT_Odd_DPU", "Odd Device Pins - DPU", DUT_Odd_DPU, NAME_DPU16, DUT_evenNC, DUT_D2out, DUT_D1inn),
+	ADD_GROUP ("DUT_Even_APU", "Even DUT Pins - APU", DUT_Even_APU, NAME_APU12, DUT_D2inp, DUT_Iadj, DUT_Bias2),
+	ADD_GROUP ("DUT_Even_DPU", "Even DUT Pins - DPU", DUT_Even_DPU, NAME_DPU16, DUT_oddNC, DUT_D2inn, DUT_D1out)
