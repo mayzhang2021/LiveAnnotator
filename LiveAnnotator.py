@@ -1,9 +1,6 @@
-import pymupdf
-import RELAY
 import ETS800_parse
 import ETS364_parse
 import PDFviewer
-import PinMapViewer
 import PMFtoLookup
 import re
 import utilities as utils

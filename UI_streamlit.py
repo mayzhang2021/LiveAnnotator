@@ -1,21 +1,9 @@
 import streamlit as st
 from streamlit_pdf_viewer import pdf_viewer
-from streamlit_modal import Modal
-from tkinter import filedialog
 import LiveAnnotator as LA
-import PDFviewer
-import PMFtoLookup
-import threading
-import queue
 import os
 import time
-import re
-from pdf2image import convert_from_path
 from config import settings
-from PIL import Image
-import requests
-import io
-import fitz
 import webbrowser
 import threading
 import time

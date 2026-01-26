@@ -2,7 +2,6 @@ import pymupdf
 import fitz
 import os
 import re
-import utilities as utils
 from config import settings
 fontsize = 5
 aliasfontsize = 3
