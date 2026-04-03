@@ -756,3 +756,203 @@ def highlight_channels_in_pdf_streamlit():
     doc.save(annotated_file_path)
     return annotated_file_path, message
 
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# PDF ANALYSIS TOOLS (merged from probe_pdf_structure.py + build_page_hierarchy.py)
+# ════════════════════════════════════════════════════════════════════════════
+
+def probe_pdf_structure(pdf_path):
+    """
+    Analyze PDF structure: metadata, TOC, title blocks, page info.
+    Saves report to *_probe.json
+    """
+    doc = pymupdf.open(pdf_path)
+    report = {}
+
+    # Basic info
+    report["page_count"] = doc.page_count
+    report["metadata"] = doc.metadata
+
+    # TOC
+    toc = doc.get_toc()
+    report["toc"] = toc
+    print(f"\n{'='*60}")
+    print(f"FILE : {pdf_path}")
+    print(f"PAGES: {doc.page_count}")
+    print(f"\n--- PDF METADATA ---")
+    for k, v in doc.metadata.items():
+        if v:
+            print(f"  {k}: {v}")
+
+    print(f"\n--- PDF BOOKMARKS (TOC) ---")
+    if toc:
+        for level, title, page in toc:
+            indent = "  " * (level - 1)
+            print(f"  {indent}[L{level}] p{page}: {title}")
+    else:
+        print("  (none)")
+
+    # Per-page analysis
+    print(f"\n--- PER-PAGE TITLE BLOCK (bottom-right 40% x 20%) ---")
+    page_info = []
+    for page_num in range(min(doc.page_count, 20)):
+        page = doc.load_page(page_num)
+        w, h = page.rect.width, page.rect.height
+
+        title_rect = pymupdf.Rect(w * 0.0, h * 0.80, w, h)
+        title_text = page.get_text("text", clip=title_rect).strip()
+
+        top_rect = pymupdf.Rect(0, 0, w, h * 0.08)
+        top_text = page.get_text("text", clip=top_rect).strip()
+
+        words = [w[4] for w in page.get_text("words")]
+        path_pattern = re.compile(r'[\\\\\/][A-Z][A-Z0-9_\\\\\/]+', re.IGNORECASE)
+        paths_found = path_pattern.findall(" ".join(words))
+        sheet_pattern = re.compile(r'[Ss]heet\s+(\d+)\s+[Oo]f\s+(\d+)')
+        sheet_match = sheet_pattern.search(title_text)
+
+        info = {
+            "page": page_num + 1,
+            "title_block_text": title_text[:300],
+            "top_text": top_text[:200],
+            "sheet_x_of_y": sheet_match.groups() if sheet_match else None,
+            "path_patterns": list(set(paths_found))[:10],
+        }
+        page_info.append(info)
+
+        print(f"\n  Page {page_num+1}:")
+        if top_text:
+            print(f"    TOP STRIP: {repr(top_text[:120])}")
+        print(f"    TITLE BLOCK: {repr(title_text[:200])}")
+        if info["sheet_x_of_y"]:
+            print(f"    Sheet: {info['sheet_x_of_y'][0]} of {info['sheet_x_of_y'][1]}")
+        if paths_found:
+            print(f"    Path patterns: {list(set(paths_found))[:5]}")
+
+    report["pages"] = page_info
+
+    # Cross-page net analysis
+    print(f"\n--- CROSS-PAGE NETS (top 20, first 10 pages) ---")
+    net_pages = {}
+    for page_num in range(min(doc.page_count, 10)):
+        page = doc.load_page(page_num)
+        words = page.get_text("words")
+        for word in words:
+            text = word[4]
+            if re.match(r'^[A-Z][A-Z0-9_]{3,}$', text):
+                net_pages.setdefault(text, set()).add(page_num + 1)
+
+    cross = {k: sorted(v) for k, v in net_pages.items() if len(v) > 1}
+    cross_sorted = sorted(cross.items(), key=lambda x: -len(x[1]))[:20]
+    for net, pages in cross_sorted:
+        print(f"  {net:40s} → pages {pages}")
+
+    report["cross_page_nets_sample"] = {k: v for k, v in cross_sorted}
+
+    # Save report
+    out_path = pdf_path.replace(".pdf", "_probe.json")
+    with open(out_path, "w", encoding="utf-8") as f:
+        import json
+        json.dump(report, f, indent=2, ensure_ascii=False, default=str)
+    print(f"\n=> Full report saved to: {out_path}")
+    doc.close()
+    return report
+
+
+# Module instance pattern: "nezha_module<page51_i11>(45)"
+RE_MODULE = re.compile(
+    r'^(?P<module>[A-Za-z]\w+)<page(?P<src_page>\d+)_i(?P<inst>\d+)>\((?P<pdf_page>\d+)\)$'
+)
+
+
+def parse_module_instances(toc):
+    """Extract module instance entries from the TOC."""
+    module_groups = {}
+
+    for level, title, _page in toc:
+        m = RE_MODULE.match(title.strip())
+        if not m:
+            continue
+        mod_name = m.group("module")
+        module_groups.setdefault(mod_name, []).append({
+            "instance": int(m.group("inst")),
+            "src_page": int(m.group("src_page")),
+            "pdf_page": int(m.group("pdf_page")),
+        })
+
+    for mod in module_groups:
+        module_groups[mod].sort(key=lambda x: x["pdf_page"])
+
+    return module_groups
+
+
+def build_hierarchy(pdf_path):
+    """Parse module instances from PDF TOC and build hierarchy."""
+    doc = pymupdf.open(pdf_path)
+    toc = doc.get_toc()
+    doc.close()
+
+    if not toc:
+        print("WARNING: No TOC/bookmarks found in this PDF.")
+        return None
+
+    module_groups = parse_module_instances(toc)
+
+    if not module_groups:
+        print("WARNING: No module instances found in TOC.")
+        return None
+
+    result = {}
+    for mod_name, instances in module_groups.items():
+        result[mod_name] = {
+            "instance_count": len(instances),
+            "src_page": instances[0]["src_page"],
+            "pdf_pages": [i["pdf_page"] for i in instances],
+            "instances": instances,
+        }
+
+    # Console summary
+    print(f"\n--- MODULE INSTANCES in {pdf_path} ---")
+    for mod_name, info in result.items():
+        print(f"\n  [{mod_name}]  {info['instance_count']} instances"
+              f"  (Cadence template page {info['src_page']})")
+        for inst in info["instances"]:
+            print(f"    instance {inst['instance']:>3}  →  PDF page {inst['pdf_page']}")
+
+    return result
+
+
+def analyze_pdf(pdf_path, output_json=None):
+    """
+    Complete PDF analysis: probe structure + build hierarchy.
+    
+    Args:
+        pdf_path: Path to schematic PDF
+        output_json: Output hierarchy file (default: pdf_path with .json)
+    """
+    import json
+    
+    if output_json is None:
+        output_json = pdf_path.replace(".pdf", "_hierarchy.json")
+    
+    print(f"\n{'='*60}")
+    print(f"ANALYZING PDF: {pdf_path}")
+    print(f"{'='*60}")
+    
+    # Probe structure
+    probe_result = probe_pdf_structure(pdf_path)
+    
+    # Build hierarchy
+    hierarchy_result = build_hierarchy(pdf_path)
+    
+    if hierarchy_result is None:
+        print("\nERROR: Could not build hierarchy from PDF.")
+        return None
+    
+    # Save hierarchy
+    with open(output_json, "w", encoding="utf-8") as f:
+        json.dump(hierarchy_result, f, indent=2, ensure_ascii=False)
+    print(f"\n=> Hierarchy saved to: {output_json}")
+    
+    return hierarchy_result

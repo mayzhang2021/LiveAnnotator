@@ -2,3 +2,18 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
+
+# Large design files — do not commit to GitHub
+*.dcfx
+highlighted.pdf
+output.pdf
+
+# Python virtual environment
+.venv/
+
+# Personal Claude Code settings
+.claude/
+
+# Temp files
+tempCodeRunnerFile.py
+tempCodeRunnerFile.python
